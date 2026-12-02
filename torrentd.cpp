@@ -346,10 +346,11 @@ int main(int argc, char* argv[])
 					}
 
 					std::cout
+						<< std::dec
 						<< i->num_peers << ";"
 						<< nPeers << ";"
 						<< i->download_rate << ";"
-						<< (hdl.flags() & torrent_flags::seed_mode) << ";"
+						<< static_cast<int>(static_cast<bool>(hdl.flags() & torrent_flags::seed_mode)) << ";"
 						<< i->total_wanted_done << ";"
 						<< i->total_wanted << ";"
 						<< i->distributed_full_copies << std::endl;
